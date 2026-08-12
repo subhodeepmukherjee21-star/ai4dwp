@@ -1,3 +1,11 @@
+Title: AVD Black Screen / DWM Crashes — POOL-FIN-01 (SHFIN-01-A)
+Version: 1.0
+Date: 07/08/2026
+Author: SubhodeepMukherjee
+Reviewed: Self
+Status: Draft
+Change: Initial version from RCA
+
 # Runbook: AVD Black Screen / DWM Crashes — POOL-FIN-01 (SHFIN-01-A)
 
 Purpose: Step-by-step actions to mitigate and remediate DWM crashes caused by a faulty Intel GPU driver (igdumd64.dll v31.0.101.4146).
@@ -131,22 +139,42 @@ Expected result: No session disconnects or black-screen reported; if a disconnec
 Expected result: returns `True` (replace `<good-driver-version>` with the approved version string used by your team).
 
 **Rollback (immediately actionable)**
-If the remediation makes the host worse (cannot RDP, persistent BSOD, or severe regressions):
+If the host becomes worse after remediation, use this exact recovery path.
 
-R1. If you still have console or KVM access, boot host into Safe Mode and log in as local Administrator.  
-Expected result: Host boots to Safe Mode.
+R1. Open an elevated PowerShell session on `SHFIN-01-A`.
 
-R2. Reinstall the original INF you saved earlier: `pnputil /add-driver C:\Temp\AVD_Runbook_Backup\<InfName> /install` (replace `<InfName>` with the backed-up INF filename).  (FLAG: elevated permissions required)  
-Expected result: Original driver package restored to the driver store.
+R2. Force the host to boot into Safe Mode and restart immediately:
+```
+bcdedit /set {current} safeboot minimal
+Restart-Computer -Force
+```
+Expected result: Host reboots into Safe Mode within 2 minutes.
 
-R3. Reboot the host: `Restart-Computer -Force`.  (FLAG: elevated permissions required)  
-Expected result: Host reboots using the restored driver.
+R3. Log into Safe Mode as local Administrator.
 
-R4. If the host remains unusable, remove it from production and follow the emergency host recovery procedure (restore from the most recent host snapshot or rebuild from image).  
-Expected result: Host restored from snapshot or rebuilt; open incident for post-mortem.
+R4. Restore the original driver from the saved INF file:
+```
+pnputil /add-driver C:\Temp\AVD_Runbook_Backup\<InfName> /install
+```
+Replace `<InfName>` with the exact file name from `C:\Temp\AVD_Runbook_Backup`.  
+Expected result: `pnputil` returns `Driver package added` and `Driver package installed successfully`.
 
-R5. If you changed the GPO in Step 8 and need to revert immediately, set the GPO setting `Use the hardware default graphics adapter for all Remote Desktop Services sessions` back to its previous value and run `gpupdate /force` on the host.  (FLAG: elevated permissions required)  
-Expected result: GPO reverted and hosts receive previous policy.
+R5. Return the host to normal boot and restart:
+```
+bcdedit /deletevalue {current} safeboot
+Restart-Computer -Force
+```
+Expected result: Host reboots normally and allows RDP login within 2 minutes.
+
+R6. If the host remains unavailable, place it out of service in Azure Portal:
+`Azure Virtual Desktop` → `Host pools` → `POOL-FIN-01` → `Session hosts` → select `SHFIN-01-A` → `...` → `Drain`.
+Expected result: `Status` displays `Draining` or `Unavailable`.
+
+R7. If you changed the GPO in Step 8, revert that single setting in Group Policy, then force a host update:
+```
+gpupdate /force
+```
+Expected result: `gpupdate` completes successfully.
 
 **Notes / Edge cases / Warnings**
 - Always run this runbook on a single host first; do not do a broad rollout.  
