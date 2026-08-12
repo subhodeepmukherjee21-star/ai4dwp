@@ -1,0 +1,4 @@
+[2026-08-12 05:00:43] [INFO] Created directory: C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\EventLogArchives
+[2026-08-12 05:00:43] [INFO] Script started. DryRun=False, DaysOlderThan=0, Rollback=False
+[2026-08-12 05:00:43] [WARN] DaysOlderThan must be 1 or higher. Defaulting to 3 days.
+[2026-08-12 05:00:43] [INFO] Targeting logs with last write time older than 08/09/2026 05:00:43

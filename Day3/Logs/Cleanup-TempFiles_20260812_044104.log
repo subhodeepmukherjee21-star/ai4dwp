@@ -1,0 +1,3 @@
+2026-08-12 04:41:04	Scanning 'C:\Users\labuser\AppData\Local\Temp\2' for files older than 0 day(s).
+2026-08-12 04:41:04	DRY RUN: Would delete C:\Users\labuser\AppData\Local\Temp\2\20245c92-8a08-4501-89fd-ce78bf6dc4fd.tmp
+2026-08-12 04:41:04	Cleanup summary: Scanned=1, Eligible=1, Processed=0, Locked=0, Errors=0

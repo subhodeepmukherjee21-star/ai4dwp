@@ -1,0 +1,10 @@
+2026-08-12 04:32:57	Backup session created: C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_043257
+2026-08-12 04:32:57	Scanning 'C:\Users\labuser\AppData\Local\Temp\2' for files older than 0 day(s).
+2026-08-12 04:32:57	LOCKED: Could not move file because it is in use: C:\Users\labuser\AppData\Local\Temp\2\20245c92-8a08-4501-89fd-ce78bf6dc4fd.tmp
+2026-08-12 04:32:57	Moved to backup: C:\Users\labuser\AppData\Local\Temp\2\gen_py\3.9\dicts.dat -> C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_043257\gen_py\3.9\dicts.dat
+2026-08-12 04:32:57	Moved to backup: C:\Users\labuser\AppData\Local\Temp\2\gen_py\3.9\__init__.py -> C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_043257\gen_py\3.9\__init__.py
+2026-08-12 04:32:57	Moved to backup: C:\Users\labuser\AppData\Local\Temp\2\vscode-stable-system-x64\CodeSetup-stable-c2d1b13fdc4a77628e5f3bb70173351c8f2fbad1.exe -> C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_043257\vscode-stable-system-x64\CodeSetup-stable-c2d1b13fdc4a77628e5f3bb70173351c8f2fbad1.exe
+2026-08-12 04:32:57	Moved to backup: C:\Users\labuser\AppData\Local\Temp\2\vscode-stable-system-x64\update-metadata.json -> C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_043257\vscode-stable-system-x64\update-metadata.json
+2026-08-12 04:32:57	Backup details: C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_043257
+2026-08-12 04:32:57	Cleanup summary: Scanned=5, Eligible=5, Processed=4, Locked=1, Errors=0
+2026-08-12 04:32:57	Use -Rollback -BackupFolder 'C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_043257' to restore files if needed.

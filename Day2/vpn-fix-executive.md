@@ -1,0 +1,2 @@
+Executive:
+Your access and data are safe. After the Windows 11 upgrade, the legacy VPN client was removed and the new client did not reinstall automatically because an automated check missed it. We removed old VPN setup entries, forced a device sync, deployed the new client, applied the correct split connection settings, and confirmed connectivity to all internal subnets. You do not need to do anything now.

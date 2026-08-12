@@ -1,0 +1,5 @@
+2026-08-12 04:47:55	Backup session created: C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_044755
+2026-08-12 04:47:55	Scanning 'C:\Users\labuser\AppData\Local\Temp\2' for files older than 7 day(s).
+2026-08-12 04:47:55	Backup details: C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_044755
+2026-08-12 04:47:55	Cleanup summary: Scanned=1, Eligible=0, Processed=0, Locked=0, Errors=0
+2026-08-12 04:47:55	Use -Rollback -BackupFolder 'C:\Users\labuser\Documents\AI_For_DWP_Engineers_Training\Day3\Backups\Backup_20260812_044755' to restore files if needed.

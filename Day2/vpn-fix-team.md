@@ -1,0 +1,2 @@
+Team:
+Hi team, your access and data are safe. After the Windows 11 upgrade, the old VPN client was removed and the new client did not automatically reinstall because a deployment check gap blocked it. We have now removed stale VPN entries, forced an Intune sync, deployed the new client, applied split-tunnel configuration, and confirmed connectivity to all internal subnets. If you see the same issue, please contact the Service Desk and mention VPN reinstall after Windows 11 upgrade.
