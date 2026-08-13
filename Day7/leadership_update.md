@@ -1,0 +1,5 @@
+Executive summary
+
+Overall picture — The migration to Windows 11 has gone well for the vast majority of staff: most people report faster, smoother machines and day-to-day work is largely uninterrupted. Our support teams handled initial issues quickly, and overall user sentiment improved in the second week as many early problems were resolved.
+
+What remains open and what we are doing — A few issues remain: one persistent floor‑printer problem that is still blocking local printing for a small team, a newly reported problem causing Excel to crash on very large spreadsheets (impacting finance work), and a targeted security configuration that has slowed startup for one device group. We are escalating the printer for replacement or onsite support, working with the finance team and application owners to reproduce and patch the Excel crashes, and testing a configuration adjustment for the affected devices to restore normal startup times. We will provide a short operational update within two hours and follow up with estimated resolution timelines once diagnostics are complete.
