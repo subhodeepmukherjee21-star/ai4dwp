@@ -1,0 +1,30 @@
+Problem Statement
+Date: 2026-08-14
+
+Context:
+- Floor: 6 (Legal)
+- Users: ~45 (recently migrated to Windows 11, managed by Intune)
+- Timeline: new document-management app deployed Friday afternoon; multiple user reports starting 09:14 Monday.
+
+Observed / Reported Issues (concise)
+1) Authentication / Login Failures — Blocker
+   - ~12 users reporting login failures or extremely long sign-in times; prevents work.
+
+2) Unauthorized Data Exposure via Copilot — Blocker
+   - At least one user saw a client matter in Copilot results they should not have access to. Treat as potential data-exposure incident.
+
+3) Endpoint / App Performance Degradation — Friction
+   - Slow logins and sluggish applications across the floor (high CPU / IO or indexing caused by the new app suspected).
+
+4) Document-Management Deployment Side-Effects — Friction / Root-cause suspect
+   - The Friday rollout included a post-install action that likely changed desktop state, permissions, or triggered re-indexing.
+
+5) Missing Desktop Shortcuts — Minor
+   - Shortcuts disappeared for some users (usability issue; easily remediable).
+
+Total problems: 5 (2 Blocker, 2 Friction, 1 Minor)
+
+Immediate notes / next evidence to collect (for triage):
+- AAD sign-in logs (08:00–10:30), Intune deployment logs for `DocMgr_v4.2`, representative Windows Security events (4624/4625), Copilot / M365 audit events, and the app's post-install script.
+
+Recommended immediate actions (brief): pause the app rollout, contain Copilot access for affected users, prioritize restoring sign-ins for blocked users, and preserve logs for IR.
